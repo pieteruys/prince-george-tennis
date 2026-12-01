@@ -269,3 +269,21 @@ h2 { font: 500 clamp(2.6rem, 7vw, 6rem)/.98 var(--serif); letter-spacing: -.02em
   .pack__in, .book__opts label > span { transition: none; }
   .pack input:checked + .pack__in { transform: none; }
 }
+
+/* Coach profile: sits in the same green band as PGT Tennis and the booking */
+.coach { background: var(--grass); padding: 0 var(--pad) var(--gap); display: grid; grid-template-columns: minmax(0, 19rem) 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.coach__photo { width: 100%; border: 3px solid var(--chalk); box-shadow: 14px 14px 0 var(--lime); }
+.coach__role { font: italic 800 .95rem/1 var(--sans); font-stretch: 118%; color: var(--lime); }
+.coach__text h2 { margin-top: .9rem; }
+.coach__text .lede { margin-top: 1.75rem; max-width: 34ch; }
+.coach__text .lede + p { margin-top: 1.25rem; max-width: 56ch; color: rgb(244 244 239 / .82); }
+.coach__creds { margin-top: 2.25rem; max-width: 40rem; }
+.coach__creds li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .85rem 0; border-top: 2px solid rgb(244 244 239 / .55); font-weight: 600; }
+.coach__creds li:last-child { border-bottom: 2px solid rgb(244 244 239 / .55); }
+.coach__creds span { font: italic 800 1rem/1.5 var(--sans); font-stretch: 118%; color: var(--lime); }
+.coach__say { margin: 2.5rem 0 0; padding-left: 1.5rem; border-left: 3px solid var(--lime); max-width: 40rem; }
+.coach__say p { font: italic 400 clamp(1.2rem, 1.9vw, 1.5rem)/1.45 var(--serif); font-variation-settings: "opsz" 16; text-wrap: pretty; }
+@media (max-width: 62rem) {
+  .coach { grid-template-columns: minmax(0, 1fr); }
+  .coach__photo { max-width: 15rem; }
+}
