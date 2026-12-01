@@ -24,3 +24,52 @@ nav.addEventListener('click', function (e) {
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') setMenu(false);
 });
+
+// Coaching booking: the choices build one WhatsApp message.
+(function () {
+  var form = document.getElementById('book-form');
+  if (!form) return;
+  var days = document.getElementById('book-days');
+  var msg = document.getElementById('book-msg');
+  var send = document.getElementById('book-send');
+  var base = send.getAttribute('href').split('?')[0];
+
+  // Next 14 days, starting tomorrow
+  var today = new Date();
+  for (var i = 1; i <= 14; i++) {
+    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    var long = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    var label = document.createElement('label');
+    label.className = 'day';
+    var input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'day';
+    input.value = long;
+    if (i === 1) input.checked = true;
+    var span = document.createElement('span');
+    span.setAttribute('aria-label', long);
+    var wd = document.createElement('span');
+    wd.textContent = d.toLocaleDateString('en-GB', { weekday: 'short' });
+    var num = document.createElement('b');
+    num.textContent = d.getDate();
+    span.append(wd, num);
+    label.append(input, span);
+    days.append(label);
+  }
+  document.getElementById('book-day-row').hidden = false;
+
+  function update() {
+    var f = new FormData(form);
+    var text = "Hi PGT, I'd like to book the " + f.get('pack') + '. ' +
+      'My level is ' + f.get('level') + '. ' +
+      "I'd like my first session on " + f.get('day') + ', ' + f.get('time') + '.';
+    if (f.get('kit')) text += ' Please add ' + f.get('kit') + '.';
+    var name = (f.get('name') || '').trim();
+    if (name) text += ' My name is ' + name + '.';
+    msg.textContent = text;
+    send.setAttribute('href', base + '?text=' + encodeURIComponent(text));
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  update();
+})();

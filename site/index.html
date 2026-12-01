@@ -25,6 +25,7 @@
   <nav class="bar__nav" id="nav" aria-label="Main">
     <a href="#wear">Wear</a>
     <a href="#tennis">Tennis</a>
+    <a href="#book">Book coaching</a>
     <a href="#foundation">Foundation</a>
     <a href="#story">Our story</a>
     <a href="#partnerships">Partnerships</a>
@@ -194,7 +195,7 @@
   <div class="tennis__lead">
     <h2 id="tennis-h">PGT Tennis</h2>
     <p>Greatness is built through discipline and perseverance. This is where that work happens.</p>
-    <a class="btn btn--chalk" href="https://wa.me/27710694867" data-msg="Hi PGT, I'd like to find out about tennis coaching."><span>Ask about coaching</span></a>
+    <a class="btn btn--chalk" href="#book"><span>Book your coaching</span></a>
   </div>
   <dl class="tennis__list">
     <div><dt>Coaching</dt><dd>Sessions for players at every level, from a first rally to match play.</dd></div>
@@ -202,6 +203,74 @@
     <div><dt>Programmes</dt><dd>Group programmes that build skill and discipline side by side.</dd></div>
     <div><dt>Tournaments and player development</dt><dd>Competition experience, and a pathway for players who want to go further.</dd></div>
   </dl>
+</section>
+
+<section class="book" id="book" aria-labelledby="book-h">
+  <div class="book__head">
+    <h2 id="book-h">Book your coaching</h2>
+    <p>One-on-one sessions in Stellenbosch. Call the shots below, then send your request to us on WhatsApp. We reply to confirm your times.</p>
+  </div>
+  <form class="book__form" id="book-form">
+    <div class="book__board">
+      <div class="book__row book__row--pack" role="radiogroup" aria-labelledby="bk-pack">
+        <p class="book__label" id="bk-pack">Package</p>
+        <div class="packs">
+          <label class="pack"><input type="radio" name="pack" value="1 month package (4 one-on-one sessions, R2,800)" checked>
+            <span class="pack__in"><span class="pack__dur">1 month</span><span class="pack__n">4 sessions</span><span class="pack__price">R2,800</span></span></label>
+          <label class="pack"><input type="radio" name="pack" value="3 month package (12 one-on-one sessions, R8,400)">
+            <span class="pack__in"><span class="pack__dur">3 months</span><span class="pack__n">12 sessions</span><span class="pack__price">R8,400</span></span></label>
+          <label class="pack"><input type="radio" name="pack" value="6 month package (24 one-on-one sessions, R16,000)">
+            <span class="pack__in"><span class="pack__dur">6 months</span><span class="pack__n">24 sessions</span><span class="pack__price">R16,000</span></span></label>
+          <label class="pack"><input type="radio" name="pack" value="12 month package (48 one-on-one sessions, R33,600)">
+            <span class="pack__in"><span class="pack__dur">12 months</span><span class="pack__n">48 sessions</span><span class="pack__price">R33,600</span></span></label>
+        </div>
+      </div>
+      <div class="book__row" role="radiogroup" aria-labelledby="bk-level">
+        <p class="book__label" id="bk-level">Your level</p>
+        <div class="book__opts">
+          <label><input type="radio" name="level" value="beginner" checked><span>Beginner</span></label>
+          <label><input type="radio" name="level" value="intermediate"><span>Intermediate</span></label>
+          <label><input type="radio" name="level" value="advanced"><span>Advanced</span></label>
+        </div>
+      </div>
+      <div class="book__row" role="radiogroup" aria-labelledby="bk-day" id="book-day-row" hidden>
+        <p class="book__label" id="bk-day">First session</p>
+        <div class="book__opts book__opts--days" id="book-days"></div>
+      </div>
+      <div class="book__row" role="radiogroup" aria-labelledby="bk-time">
+        <p class="book__label" id="bk-time">Best time</p>
+        <div class="book__opts">
+          <label><input type="radio" name="time" value="in the morning" checked><span>Morning</span></label>
+          <label><input type="radio" name="time" value="in the afternoon"><span>Afternoon</span></label>
+          <label><input type="radio" name="time" value="in the evening"><span>Evening</span></label>
+        </div>
+      </div>
+      <div class="book__row" role="radiogroup" aria-labelledby="bk-kit">
+        <p class="book__label" id="bk-kit">PGT uniform</p>
+        <div class="book__opts">
+          <label><input type="radio" name="kit" value="" checked><span>Not now</span></label>
+          <label><input type="radio" name="kit" value="a PGT T-shirt"><span>Add a T-shirt</span></label>
+          <label><input type="radio" name="kit" value="a PGT cap"><span>Add a cap</span></label>
+        </div>
+      </div>
+      <div class="book__row">
+        <label class="book__label" for="book-name">Full name</label>
+        <input class="book__name" id="book-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Your name">
+      </div>
+    </div>
+    <div class="book__slip">
+      <p class="book__sliphead">Your request</p>
+      <p class="book__msg" id="book-msg" aria-live="polite">Hi PGT, I'd like to book a tennis coaching package.</p>
+      <a class="btn btn--lime" id="book-send" href="https://wa.me/27710694867?text=Hi%20PGT%2C%20I%27d%20like%20to%20book%20a%20tennis%20coaching%20package." target="_blank" rel="noopener"><span>Send on WhatsApp</span></a>
+      <p class="book__note">This is a request, not a confirmed booking. Nothing is sent until you press send in WhatsApp.</p>
+      <ul class="book__terms">
+        <li>Sessions are one-on-one and must be used within the package duration.</li>
+        <li>Cancellation requires one month's notice.</li>
+        <li>Payments are non-refundable once training begins.</li>
+        <li>A PGT T-shirt or cap is available on request, at an additional charge.</li>
+      </ul>
+    </div>
+  </form>
 </section>
 
 <section class="foundation" id="foundation" aria-labelledby="foundation-h">
