@@ -1,0 +1,212 @@
+/* Prince George Tennis
+   Two voices: Bodoni Moda carries heritage, Archivo (wide, heavy, italic)
+   carries sport and echoes the PGT lettering. Colours come from the logo. */
+
+@font-face { font-family: "Bodoni Moda"; src: url("../assets/fonts/bodoni-moda-latin-standard-normal.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url("../assets/fonts/bodoni-moda-latin-standard-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-latin-standard-italic.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; font-display: swap; }
+
+:root {
+  --ink: #000;
+  --chalk: #f4f4ef;
+  --paper: #e8e8e3;
+  --lime: #cefb0c;
+  --grass: #0c3b2c;
+  --silver: #a9adb1;
+  --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --gap: clamp(4.5rem, 11vw, 10rem);
+  --bar: 4.25rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ink); color: var(--chalk); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.contact :focus-visible, .wear :focus-visible, .story :focus-visible { outline-color: var(--ink); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; background: var(--lime); color: var(--ink); padding: .6rem 1rem; font-weight: 700; }
+.skip:focus { top: 1rem; }
+
+/* Bodoni's hairlines vanish at its largest optical size, so display type is set a few steps sturdier */
+h1, h2, h3, .court__name, .tennis__list dt, .contact__val { font-variation-settings: "opsz" 20 !important; }
+.lede, .hero__line, .wear__head p, .tennis__lead p, .story__body, .story__aims p, .contact__say, .foot__motto { font-variation-settings: "opsz" 16 !important; }
+h2 { font: 500 clamp(2.6rem, 7vw, 6rem)/.98 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+.lede { font: 400 clamp(1.35rem, 2.3vw, 1.9rem)/1.35 var(--serif); text-wrap: pretty; }
+
+/* Buttons lean at the same angle as the PGT lettering */
+.btn { display: inline-block; padding: .95rem 1.6rem; font: italic 800 .95rem/1 var(--sans); font-stretch: 112%; text-decoration: none; transform: skewX(-12deg); transition: background-color .2s, color .2s; }
+.btn > span { display: inline-block; transform: skewX(12deg); }
+.btn--lime { background: var(--lime); color: var(--ink); }
+.btn--lime:hover { background: var(--chalk); }
+.btn--line { box-shadow: inset 0 0 0 2px var(--chalk); color: var(--chalk); }
+.btn--line:hover { background: var(--chalk); color: var(--ink); }
+.btn--chalk { background: var(--chalk); color: var(--grass); }
+.btn--chalk:hover { background: var(--lime); color: var(--ink); }
+
+/* Top bar */
+.bar { position: sticky; top: 0; z-index: 10; height: var(--bar); display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); padding: 0 var(--pad); background: var(--ink); border-bottom: 1px solid rgb(255 255 255 / .14); }
+.bar__logo img { height: 2.9rem; width: auto; }
+.bar__nav { display: flex; gap: clamp(1rem, 2.2vw, 2.1rem); margin-left: auto; }
+.bar__nav a { font-size: .95rem; font-weight: 500; text-decoration: none; padding: .4rem 0; border-bottom: 2px solid transparent; }
+.bar__nav a:hover { border-color: var(--lime); }
+.bar__cta { padding: .7rem 1.1rem; font-size: .82rem; }
+.bar__toggle { display: none; margin-left: auto; background: none; border: 0; color: var(--chalk); font: 600 1rem var(--sans); padding: .6rem 0; cursor: pointer; }
+
+/* Hero */
+.hero { position: relative; min-height: calc(100svh - var(--bar)); display: flex; overflow: hidden; }
+.hero__court { position: absolute; inset: auto 0 0 0; width: 100%; height: 62%; color: var(--chalk); opacity: .34; -webkit-mask-image: linear-gradient(#0000 0, #000 30%); mask-image: linear-gradient(#0000 0, #000 30%); }
+.hero__court path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.5s cubic-bezier(.6, 0, .2, 1) .15s forwards; }
+.hero__net path { animation-delay: .9s; animation-duration: .9s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.hero__text { position: relative; width: 100%; display: flex; flex-direction: column; padding: clamp(2rem, 6vh, 4.5rem) var(--pad) clamp(2rem, 6vh, 4rem); }
+.hero__est { font: italic 700 .95rem/1 var(--sans); font-stretch: 118%; color: var(--lime); }
+.hero__title { margin-top: clamp(1.2rem, 4vh, 2.6rem); font: 500 clamp(3.4rem, 12.4vw, 13rem)/.86 var(--serif); letter-spacing: -.035em; }
+.hero__foot { margin-top: auto; padding-top: 3rem; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.hero__line { font: 400 clamp(1.15rem, 1.9vw, 1.6rem)/1.4 var(--serif); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 1.1rem; padding-left: .4rem; }
+
+/* The full stop is the ball. It is the one thing on the page that moves by itself. */
+.ball { display: inline-block; width: .17em; height: .17em; margin-left: .04em; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #eaff7a 0, var(--lime) 46%, #9fca00 100%); transform-origin: 50% 100%; animation: serve 1.9s 1.2s both; }
+@keyframes serve {
+  0%   { transform: translate(58vw, -62vh) scale(.5); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  8%   { opacity: 1; }
+  42%  { transform: translate(8vw, 0) scale(1.12, .8); animation-timing-function: cubic-bezier(.1, .5, .4, 1); }
+  60%  { transform: translate(3.5vw, -.72em) scale(1); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  76%  { transform: translate(1vw, 0) scale(1.07, .88); animation-timing-function: cubic-bezier(.1, .5, .4, 1); }
+  88%  { transform: translate(.2vw, -.2em) scale(1); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  100% { transform: none; }
+}
+
+/* Court map: the four parts of PGT laid out as the four service boxes */
+.map { padding: var(--gap) var(--pad); }
+.map__h { max-width: 14ch; }
+.court { margin-top: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: clamp(2.6rem, 6vw, 5.5rem) 1fr 1fr clamp(2.6rem, 6vw, 5.5rem); border: 3px solid var(--chalk); }
+.court__alley { grid-row: 1 / span 3; display: flex; align-items: center; justify-content: center; justify-content: flex-start; padding-inline: 1.75rem; writing-mode: vertical-rl; font: italic 700 .82rem/1 var(--sans); font-stretch: 118%; letter-spacing: .06em; color: var(--silver); }
+.court__alley--l { grid-column: 1; transform: rotate(180deg); }
+.court__alley--r { grid-column: 4; grid-row: 1 / span 3; }
+.court__box { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; min-height: clamp(13rem, 24vw, 21rem); padding: clamp(1.25rem, 2.6vw, 2.5rem); text-decoration: none; border-left: 3px solid var(--chalk); transition: background-color .25s, color .25s; }
+.court__box:nth-of-type(even) { border-right: 3px solid var(--chalk); }
+.court__name { font: 500 clamp(1.7rem, 3.6vw, 3.4rem)/1 var(--serif); letter-spacing: -.015em; }
+.court__say { max-width: 30ch; color: var(--silver); transition: color .25s; }
+.court__box:hover, .court__box:focus-visible { background: var(--lime); color: var(--ink); }
+.court__box:hover .court__say, .court__box:focus-visible .court__say { color: var(--ink); }
+.court__net { grid-column: 1 / -1; grid-row: 2; height: 1.1rem; border-block: 3px solid var(--chalk); background: repeating-linear-gradient(45deg, rgb(255 255 255 / .5) 0 1px, #0000 1px 7px), repeating-linear-gradient(-45deg, rgb(255 255 255 / .5) 0 1px, #0000 1px 7px); margin-inline: -1.1rem; }
+
+/* Wear */
+.wear { background: var(--paper); color: var(--ink); padding: var(--gap) var(--pad); }
+.wear__head { display: grid; grid-template-columns: 1fr minmax(0, 32rem); gap: 2rem 4rem; align-items: end; }
+.wear__head p { font: 400 1.25rem/1.45 var(--serif); }
+.range { display: grid; grid-template-columns: minmax(13rem, 1fr) 3fr; gap: 2rem clamp(2rem, 5vw, 5rem); margin-top: clamp(3.5rem, 8vw, 7rem); padding-top: 1.75rem; border-top: 3px solid var(--ink); }
+.range__info { position: sticky; top: calc(var(--bar) + 1.75rem); align-self: start; }
+.range__info h3 { font: 500 clamp(1.9rem, 3vw, 2.7rem)/1 var(--serif); }
+.range__info p { margin-top: 1rem; max-width: 30ch; }
+.range__info .price { margin-top: .5rem; font: italic 800 clamp(2.8rem, 5.4vw, 4.6rem)/.95 var(--sans); font-stretch: 125%; letter-spacing: -.03em; max-width: none; }
+.range__info .price--ask { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -.01em; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 2.25rem clamp(1rem, 2vw, 1.75rem); }
+.tile { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; align-content: start; text-decoration: none; }
+.tile img { grid-column: 1 / -1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: .7rem; background: #d9d9d4; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.tile--mock img { object-fit: contain; background: #fdfdfd; }
+.tile:hover img { transform: translateY(-6px); }
+.tile__name { font-weight: 700; font-stretch: 108%; }
+.tile__act { grid-column: 1 / -1; font-size: .92rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; text-decoration-color: rgb(0 0 0 / .3); }
+.tile:hover .tile__act { text-decoration-color: var(--ink); }
+
+/* Tennis */
+.tennis { background: var(--grass); padding: var(--gap) var(--pad); display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem clamp(2rem, 6vw, 6rem); border-block: 3px solid var(--chalk); }
+.tennis__lead p { margin: 1.5rem 0 2.25rem; max-width: 24ch; font: 400 clamp(1.3rem, 2.1vw, 1.75rem)/1.35 var(--serif); }
+.tennis__lead .btn { margin-left: .4rem; }
+.tennis__list > div { padding: 1.5rem 0 1.7rem; border-top: 2px solid rgb(244 244 239 / .55); }
+.tennis__list > div:last-child { border-bottom: 2px solid rgb(244 244 239 / .55); }
+.tennis__list dt { font: 500 clamp(1.5rem, 2.5vw, 2.2rem)/1.1 var(--serif); }
+.tennis__list dd { margin-top: .5rem; max-width: 46ch; color: rgb(244 244 239 / .82); }
+
+/* Foundation */
+.foundation { padding: var(--gap) var(--pad); display: grid; grid-template-columns: minmax(0, 24rem) 1fr; gap: 3rem clamp(2rem, 7vw, 7rem); align-items: center; }
+.foundation__mark { width: 100%; mix-blend-mode: screen; }
+.foundation__text h2 { max-width: 12ch; }
+.foundation__text .lede { margin-top: 2rem; max-width: 30ch; }
+.foundation__text p + p { margin-top: 1.25rem; max-width: 54ch; color: var(--silver); }
+.foundation__text .btn { margin: 2.25rem 0 0 .4rem; }
+
+/* Story */
+.story { background: var(--chalk); color: var(--ink); padding: var(--gap) var(--pad); }
+.story h2 { max-width: 16ch; }
+.story__body { margin: clamp(2.5rem, 6vw, 5rem) 0 0 auto; max-width: 44rem; font: 400 1.2rem/1.7 var(--serif); }
+.story__body p + p { margin-top: 1.3em; }
+.story__body .story__open { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.32; text-wrap: pretty; }
+.story__aims { margin-top: clamp(3.5rem, 8vw, 7rem); display: grid; grid-template-columns: 1fr 1fr; border-top: 3px solid var(--ink); }
+.story__aims > div { padding: 1.75rem 0 0; }
+.story__aims > div + div { padding-left: clamp(1.5rem, 4vw, 4rem); border-left: 3px solid var(--ink); }
+.story__aims > div:first-child { padding-right: clamp(1.5rem, 4vw, 4rem); }
+.story__aims h3 { font: italic 800 1rem/1 var(--sans); font-stretch: 118%; }
+.story__aims p { margin-top: 1rem; font: 400 clamp(1.3rem, 2.2vw, 1.8rem)/1.35 var(--serif); text-wrap: pretty; }
+
+/* Values: set in the sport voice, at the size of a scoreboard */
+.values { padding: var(--gap) var(--pad) calc(var(--gap) * .7); overflow: hidden; }
+.values li { font: italic 900 clamp(2.4rem, 10.4vw, 11rem)/.9 var(--sans); font-stretch: 125%; letter-spacing: -.045em; text-transform: uppercase; white-space: nowrap; }
+.values li:nth-child(even) { color: transparent; -webkit-text-stroke: 2px var(--chalk); }
+.values li:last-child { color: var(--lime); -webkit-text-stroke: 0; }
+
+/* Partnerships */
+.partners { padding: calc(var(--gap) * .7) var(--pad) var(--gap); display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); border-top: 1px solid rgb(255 255 255 / .2); }
+.partners .lede { max-width: 26ch; }
+.partners p + p { margin-top: 1.25rem; max-width: 50ch; color: var(--silver); }
+.partners .btn { margin: 2.25rem 0 0 .4rem; }
+
+/* Contact */
+.contact { background: var(--lime); color: var(--ink); padding: var(--gap) var(--pad); }
+.contact__say { margin-top: 1.5rem; max-width: 28ch; font: 400 clamp(1.3rem, 2.2vw, 1.8rem)/1.35 var(--serif); }
+.contact__ways { margin-top: clamp(2.5rem, 6vw, 4.5rem); border-top: 3px solid var(--ink); }
+.contact__ways a { display: grid; grid-template-columns: minmax(7rem, 1fr) 3fr; align-items: baseline; gap: .25rem 2rem; padding: 1.4rem 0; border-bottom: 3px solid var(--ink); text-decoration: none; transition: padding-left .25s; }
+.contact__ways a:hover { padding-left: 1rem; }
+.contact__kind { font: italic 800 1rem/1 var(--sans); font-stretch: 118%; }
+.contact__val { font: 500 clamp(1.5rem, 4.6vw, 4rem)/1.05 var(--serif); letter-spacing: -.015em; overflow-wrap: anywhere; }
+
+/* Footer */
+.foot { padding: clamp(3rem, 7vw, 5rem) var(--pad); display: grid; justify-items: center; gap: 1.25rem; text-align: center; }
+.foot img { width: 11rem; }
+.foot__motto { font: italic 400 clamp(1.4rem, 2.6vw, 2rem)/1.2 var(--serif); }
+.foot__small { font-size: .9rem; color: var(--silver); }
+
+@media (max-width: 62rem) {
+  .bar__toggle { display: block; }
+  .bar__cta { display: none; }
+  .bar__nav { position: fixed; inset: var(--bar) 0 0 0; margin: 0; padding: 2rem var(--pad); flex-direction: column; gap: 0; background: var(--ink); overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+  .bar__nav a { font: 500 2.3rem/1 var(--serif); padding: 1rem 0; border-bottom: 1px solid rgb(255 255 255 / .18); }
+  .menu-open .bar__nav { visibility: visible; opacity: 1; }
+  .menu-open { overflow: hidden; }
+  .wear__head, .range, .tennis, .foundation, .partners { grid-template-columns: 1fr; }
+  .range__info { position: static; }
+  .foundation__mark { max-width: 17rem; }
+}
+@media (max-width: 40rem) {
+  .hero__title { font-size: 16.5vw; }
+  .hero__court { opacity: .22; }
+  .court { grid-template-columns: 1fr; }
+  .court__alley { display: none; }
+  .court__box, .court__box:nth-of-type(even) { border-inline: 0; min-height: 10.5rem; gap: 1.5rem; }
+  .court__box + .court__box { border-top: 3px solid var(--chalk); }
+  .court__net { grid-row: auto; margin-inline: 0; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 1.75rem .9rem; }
+  .tile { grid-template-columns: 1fr; }
+  .story__aims { grid-template-columns: 1fr; }
+  .story__aims > div + div { padding-left: 0; border-left: 0; margin-top: 1.75rem; border-top: 3px solid var(--ink); }
+  .contact__ways a { grid-template-columns: 1fr; }
+  .values li:nth-child(even) { -webkit-text-stroke-width: 1.2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero__court path { animation: none; stroke-dashoffset: 0; }
+  .ball { animation: none; }
+  .tile img, .btn, .court__box, .contact__ways a { transition: none; }
+}
