@@ -73,3 +73,18 @@ document.addEventListener('keydown', function (e) {
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   update();
 })();
+
+// The story seal rolls with the scroll.
+(function () {
+  var seal = document.getElementById('seal');
+  if (!seal || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var queued = false;
+  function roll() {
+    queued = false;
+    seal.style.setProperty('--roll', (window.scrollY * 0.14).toFixed(1));
+  }
+  window.addEventListener('scroll', function () {
+    if (!queued) { queued = true; requestAnimationFrame(roll); }
+  }, { passive: true });
+  roll();
+})();
