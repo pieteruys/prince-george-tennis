@@ -42,4 +42,4 @@ To use a custom domain, add it under Pages in the repository settings and add a 
 - Coaching and tennis photographs, and photos for the foundation.
 - A domain name.
 - Prices for the Apex dress and the crop top and leggings set.
-- Sign-off on the mission, vision, PGT Tennis and foundation wording, which was drafted from the brand story.
+- Sign-off on the PGT Tennis and foundation wording, which was drafted from the brief.
